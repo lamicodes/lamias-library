@@ -98,89 +98,6 @@ body.dialog-open { overflow: hidden; }
   transform: rotate(-9.5deg);
 }
 
-/* PARCHMENT WELCOME CARD */
-.welcome-card {
-  position: absolute;
-  top: 60%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(-1deg);
-  width: min(420px, 80vw);
-  padding: 38px 48px;
-  background:
-    radial-gradient(ellipse at 25% 15%, #f4dfa8 0%, #e8c97f 55%, #c9a558 100%);
-  border: 1px solid rgba(100, 65, 25, 0.55);
-  border-radius: 10px 14px 12px 16px / 14px 10px 16px 12px;
-  box-shadow:
-    0 22px 60px rgba(0, 0, 0, 0.55),
-    0 6px 14px rgba(0, 0, 0, 0.35),
-    inset 0 0 80px rgba(140, 90, 30, 0.3),
-    inset 0 0 30px rgba(100, 65, 20, 0.2);
-  text-align: center;
-  color: #3a2a14;
-  z-index: 10;
-  animation: card-float 6s ease-in-out infinite;
-}
-
-.welcome-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background-image:
-    radial-gradient(circle at 20% 30%, rgba(100, 65, 20, 0.10) 0%, transparent 40%),
-    radial-gradient(circle at 75% 65%, rgba(140, 90, 30, 0.12) 0%, transparent 45%),
-    radial-gradient(circle at 50% 90%, rgba(100, 65, 20, 0.08) 0%, transparent 35%);
-  pointer-events: none;
-}
-
-.welcome-card-inner {
-  position: relative;
-  z-index: 1;
-}
-
-.welcome-eyebrow {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 0.85rem;
-  letter-spacing: 6px;
-  text-transform: lowercase;
-  color: #7a4f1c;
-  margin-bottom: 14px;
-  font-style: italic;
-}
-
-.welcome-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2.4rem;
-  font-weight: 700;
-  letter-spacing: 2px;
-  color: #2e1a08;
-  margin-bottom: 18px;
-  line-height: 1.1;
-}
-
-.welcome-body {
-  font-family: 'EB Garamond', serif;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: #4a300f;
-  font-style: italic;
-  margin-bottom: 22px;
-}
-
-.welcome-foot {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 0.7rem;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  color: #7a4f1c;
-  opacity: 0.75;
-}
-
-@keyframes card-float {
-  0%, 100% { transform: translate(-50%, -50%) rotate(-1deg); }
-  50%      { transform: translate(-50%, -52%) rotate(-1deg); }
-}
-
 /* ROOM TITLE */
 .room-title {
   position: absolute;
@@ -471,7 +388,7 @@ body.dialog-open { overflow: hidden; }
   .mobile-panel-content .project-github-link { font-size: 1rem; min-height: 44px; padding: 10px 13px; }
 }
 
-/* Desktop lobby: keep the existing center welcome card and room signs intact.
+/* Desktop lobby: keep the center entrance and room signs clear.
    The new linked objects sit to either side, near the bottom of the room. */
 @media screen and (min-width: 769px) {
   #lobby .mobile-link-shelf {
@@ -572,13 +489,6 @@ body.dialog-open { overflow: hidden; }
   #lobby .sign-title { font-size: clamp(.68rem, 2.8vw, .9rem); letter-spacing: .07em; }
   #lobby .sign-sub { font-size: clamp(.52rem, 2vw, .66rem); letter-spacing: 0; }
 
-  /* Compact welcome card leaves room for links on the desk below. */
-  #lobby .welcome-card { width: min(80vw, 330px) !important; top: 54% !important; padding: 14px 18px !important; animation: none; }
-  #lobby .welcome-eyebrow { font-size: .7rem; letter-spacing: 3px; margin-bottom: 5px; }
-  #lobby .welcome-title { font-size: 1.55rem !important; letter-spacing: .02em; margin-bottom: 5px; }
-  #lobby .welcome-body { font-size: .83rem !important; line-height: 1.2; margin-bottom: 6px; }
-  #lobby .welcome-foot { font-size: .6rem; letter-spacing: 2px; }
-
   .mobile-link-shelf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); position: absolute; bottom: max(15px, env(safe-area-inset-bottom)); left: 3%; right: 3%; align-items: end; gap: 8px; z-index: 11; }
   .linkedin-calling-card { display: block; width: 100%; max-width: 170px; transform: rotate(2deg); text-decoration: none; }
   .linkedin-calling-card img { display: block; width: 100%; height: auto; filter: drop-shadow(0 5px 11px rgba(0,0,0,.48)); }
@@ -636,9 +546,6 @@ body.dialog-open { overflow: hidden; }
 }
 
 @media screen and (max-width: 768px) and (max-height: 680px) {
-  #lobby .welcome-card { top: 51% !important; padding: 10px 14px !important; }
-  #lobby .welcome-title { font-size: 1.35rem !important; }
-  #lobby .welcome-body { margin-bottom: 3px; }
   .code-vault-link { width: 92px; }
   .linkedin-calling-card { max-width: 155px; }
   .vault-heading { font-size: .88rem; }
@@ -818,3 +725,259 @@ body.dialog-open { overflow: hidden; }
 .letter-status.success { color: #2e6d4f; }
 .letter-status.error   { color: #8a2e2e; }
 
+
+
+/* Lobby entrance: a real rolled-paper silhouette with independent moving rollers.
+   The room art stays untouched, and nothing blocks visitors from navigating. */
+#lobby > picture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#lobby .sign {
+  --sign-angle: 0deg;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 58px;
+  width: min(24vw, max(15.5vw, 27.55vh));
+  padding: 12px 4px;
+  transform: translate(-50%, -50%) rotate(var(--sign-angle));
+  color: #fff0cd;
+  text-shadow: 0 1px 1px #211104, 0 2px 5px #211104;
+  transition: transform .25s ease, filter .25s ease;
+}
+#lobby .sign-title {
+  font-size: clamp(1.08rem, 2.05vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: .06em;
+  white-space: nowrap;
+  line-height: 1.05;
+}
+#lobby .sign-sub {
+  opacity: 1;
+  font-size: clamp(.72rem, .91vw, 1.02rem);
+  letter-spacing: .035em;
+  line-height: 1.05;
+  margin-top: 5px;
+  white-space: nowrap;
+}
+/* The coordinates track the illustrated image's cover crop. */
+#lobby .sign-left {
+  --sign-angle: 9.5deg;
+  left: max(9%, calc(50% - max(29.2vw, 51.9vh)));
+  top: calc(50% - max(28.4vh, 15.98vw));
+}
+#lobby .sign-center {
+  left: calc(50% + max(1.1vw, 1.96vh));
+  top: calc(50% - max(23.65vh, 13.31vw));
+}
+#lobby .sign-right {
+  --sign-angle: -9.5deg;
+  left: min(91%, calc(50% + max(30.5vw, 54.2vh)));
+  right: auto;
+  top: calc(50% - max(27.85vh, 15.67vw));
+}
+#lobby .sign:hover, #lobby .sign:focus-visible {
+  transform: translate(-50%, -50%) rotate(var(--sign-angle)) scale(1.045);
+  filter: brightness(1.2) drop-shadow(0 0 8px #ce8c45);
+}
+#lobby .sign:focus-visible {
+  outline: 2px solid #fff0cd;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+#lobby .sign:active {
+  transform: translate(-50%, -50%) rotate(var(--sign-angle)) scale(.98);
+}
+
+.entrance-scroll {
+  --scroll-height: clamp(110px, 17vh, 154px);
+  --roller-height: 17px;
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: min(500px, 39vw);
+  height: var(--scroll-height);
+  transform: translate(-50%, -50%) rotate(-.8deg);
+  z-index: 8;
+  text-align: center;
+  pointer-events: none;
+  filter: drop-shadow(0 13px 12px rgba(24, 12, 3, .55));
+  animation: entrance-float 5.5s 1.3s ease-in-out infinite;
+}
+.scroll-paper {
+  position: absolute;
+  inset: 9px 12px;
+  display: grid;
+  place-items: center;
+  padding: 12px 14px;
+  color: #38210f;
+  background:
+    linear-gradient(90deg, #91612e45, transparent 7%, transparent 93%, #91612e50),
+    linear-gradient(0deg, #93612f50, transparent 16%, transparent 84%, #93612f50),
+    radial-gradient(ellipse at 22% 35%, #fff1cd, transparent 65%),
+    #e7cb91;
+  box-shadow: inset 0 0 24px #8b572b60;
+  border-inline: 1px solid #795020;
+  border-radius: 2% 3% 2% 3% / 10% 7% 10% 7%;
+  animation: scroll-unroll .95s .1s cubic-bezier(.18,.7,.19,1) both;
+}
+.scroll-paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(98deg, #6f47100a 0px, #6f47100a 1px, transparent 1px, transparent 5px);
+  opacity: .35;
+}
+.scroll-paper h1 {
+  position: relative;
+  font: 700 clamp(2rem, 3.8vw, 3.9rem)/.98 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 #ffedc1;
+  animation: title-ink .55s .65s ease-out both;
+}
+.scroll-roller {
+  position: absolute;
+  height: var(--roller-height);
+  inset-inline: 0;
+  border-radius: 8px 6px 7px 6px / 50%;
+  background:
+    linear-gradient(0deg, #6e461e 0%, #a77a43 16%, #e6c88a 35%, #f4dc9e 47%, #c99e5d 66%, #865628 91%, #694018 100%);
+  box-shadow: 0 3px 4px #3a210c8c, inset 0 0 0 1px #79501f8a;
+}
+.scroll-roller::before, .scroll-roller::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  width: 9px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 35% 38%, #f4daa0, #b28143 50%, #67421e 100%);
+  border: 1px solid #805426;
+}
+.scroll-roller::before { left: 0; }
+.scroll-roller::after { right: 0; }
+.roller-top {
+  top: 0;
+  animation: roller-top-open .95s .1s cubic-bezier(.18,.7,.19,1) both;
+}
+.roller-bottom {
+  bottom: 0;
+  animation: roller-bottom-open .95s .1s cubic-bezier(.18,.7,.19,1) both;
+}
+@keyframes scroll-unroll {
+  from { clip-path: inset(50% 0 50% 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes roller-top-open {
+  from { transform: translateY(calc((var(--scroll-height) - var(--roller-height)) / 2)); }
+  to { transform: translateY(0); }
+}
+@keyframes roller-bottom-open {
+  from { transform: translateY(calc((var(--roller-height) - var(--scroll-height)) / 2)); }
+  to { transform: translateY(0); }
+}
+@keyframes title-ink { from { opacity: 0; } to { opacity: 1; } }
+@keyframes entrance-float {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-.8deg); }
+  50% { transform: translate(-50%, calc(-50% - 8px)) rotate(.2deg); }
+}
+
+/* The case studies are a single physical book at the lobby instead of
+   separate deep links hidden among the Study's code projects. */
+.case-studies-book {
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  width: clamp(174px, 17vw, 256px);
+  transform: translate(-50%, -50%) rotate(1.5deg);
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: #f9e7b7;
+  z-index: 9;
+  filter: drop-shadow(0 8px 7px #29190ba0);
+  transition: transform .22s ease;
+}
+.book-cover {
+  display: block;
+  position: relative;
+  padding: 13px 15px 13px 23px;
+  background: linear-gradient(90deg, #251b19, #5b3b2b 7%, #8b6241 9%, #4d3225 12%, #5c3c2c 100%);
+  border: 1px solid #906c40;
+  border-radius: 3px 6px 6px 3px;
+  box-shadow: inset 0 0 14px #29170b9e;
+  font: 600 clamp(1.25rem, 1.8vw, 1.85rem)/1.1 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: .02em;
+}
+.book-cover::before {
+  content: "";
+  position: absolute;
+  inset: 4px 5px 4px 16px;
+  border: 1px solid #c39a526e;
+  border-radius: 2px 4px 4px 2px;
+  pointer-events: none;
+}
+.book-pages {
+  display: block;
+  height: 8px;
+  margin: -1px 3px 0 10px;
+  background: repeating-linear-gradient(0deg, #b6975f 0 1px, #ecd5a1 1px 3px);
+  border-radius: 0 0 4px 2px;
+  border-bottom: 2px solid #4b2e21;
+}
+.case-studies-book:hover, .case-studies-book:focus-visible {
+  transform: translate(-50%, calc(-50% - 4px)) rotate(0);
+}
+.case-studies-book:focus-visible { outline: 2px solid #fff0cd; outline-offset: 5px; }
+.case-studies-book:active { transform: translate(-50%, -50%) rotate(0) scale(.98); }
+
+/* Portrait or tall tablet lobby: use the vertically illustrated arch layout. */
+@media screen and (max-width: 768px), screen and (max-aspect-ratio: 6/5) {
+  #lobby .sign {
+    width: 31%;
+    min-height: 58px;
+    padding: 7px 3px;
+    top: 37.4% !important;
+    text-shadow: 0 1px 2px #251407, 0 2px 5px #251407;
+    background: linear-gradient(160deg, #51301de8, #352016e8);
+    border: 1px solid #b38246;
+    border-radius: 4px 7px;
+    box-shadow: 0 2px 5px #231106b3, inset 0 0 0 2px #54331b;
+  }
+  #lobby .sign-title { font-size: clamp(.86rem, 3.6vw, 1.48rem); letter-spacing: .025em; }
+  #lobby .sign-sub { font-size: clamp(.55rem, 2.2vw, .8rem); letter-spacing: 0; white-space: normal; }
+  #lobby .sign-left { --sign-angle: 5deg; left: 17% !important; transform: translate(-50%, -50%) rotate(5deg) !important; }
+  #lobby .sign-center { left: 50% !important; top: 39% !important; transform: translate(-50%, -50%) !important; }
+  #lobby .sign-right { --sign-angle: -5deg; left: 83% !important; right: auto !important; transform: translate(-50%, -50%) rotate(-5deg) !important; }
+  #lobby .sign-left:hover, #lobby .sign-left:focus-visible { transform: translate(-50%, -50%) rotate(5deg) scale(1.035) !important; }
+  #lobby .sign-center:hover, #lobby .sign-center:focus-visible { transform: translate(-50%, -50%) scale(1.035) !important; }
+  #lobby .sign-right:hover, #lobby .sign-right:focus-visible { transform: translate(-50%, -50%) rotate(-5deg) scale(1.035) !important; }
+  .entrance-scroll {
+    --scroll-height: clamp(79px, 12dvh, 122px);
+    --roller-height: 13px;
+    top: 53.5%;
+    width: min(84vw, 410px);
+  }
+  .scroll-paper { inset: 6px 9px; }
+  .scroll-paper h1 { font-size: clamp(1.75rem, 7.8vw, 3.1rem); }
+  .case-studies-book { top: 67%; width: clamp(165px, 45vw, 230px); }
+  .book-cover { font-size: clamp(1.25rem, 4.9vw, 1.6rem); padding: 9px 12px 9px 21px; }
+}
+@media screen and (max-width: 768px) and (max-height: 680px) {
+  #lobby .sign { min-height: 45px; }
+  .entrance-scroll { top: 52%; --scroll-height: 75px; }
+  .case-studies-book { top: 66%; }
+  #lobby .mobile-link-shelf { bottom: 9px; }
+}
+@media screen and (min-width: 769px) and (max-aspect-ratio: 6/5) {
+  #lobby .scene-image { object-fit: contain; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entrance-scroll, .scroll-paper, .scroll-paper h1, .scroll-roller { animation: none !important; }
+  .case-studies-book { transition: none; }
+}

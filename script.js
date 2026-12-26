@@ -6,6 +6,7 @@ const signs = document.querySelectorAll('.sign');
 
 // Get all the back buttons
 const backButtons = document.querySelectorAll('.back-button');
+let lastLobbySign = null;
 
 // Function to switch to a different scene
 function goToScene(sceneId) {
@@ -34,6 +35,12 @@ function goToScene(sceneId) {
       scene.setAttribute('inert', '');
     }
   });
+  if (nextScene) {
+    const firstControl = sceneId === 'lobby'
+      ? lastLobbySign || nextScene.querySelector('.sign')
+      : nextScene.querySelector('.back-button');
+    if (firstControl) firstControl.focus({ preventScroll: true });
+  }
 }
 
 // Inactive scenes should not receive keyboard focus.
@@ -44,6 +51,7 @@ scenes.forEach(scene => {
 // When a sign is clicked, go to that room
 signs.forEach(sign => {
   sign.addEventListener('click', () => {
+    lastLobbySign = sign;
     const room = sign.dataset.room;
     goToScene(room);
   });
@@ -76,11 +84,15 @@ function openDetailPanel(card) {
   const sectionName = section.id === 'atrium' ? 'THE ATRIUM' : 'THE STUDY';
   const previewName = card.querySelector('.study-card-preview .card-title').textContent.trim();
 
-  panelTrigger = card;
-  detailPanelSection.textContent = `${sectionName} · ${previewName}`;
-  detailPanelContent.innerHTML = full.innerHTML;
-  // Repository links should be visible immediately, without another click.
-  if (card.dataset.card === 'projects') {
+  showDetailPanel(card, `${sectionName} · ${previewName}`, full.innerHTML, card.dataset.card === 'projects');
+}
+
+function showDetailPanel(trigger, sectionName, content, expandProjects = false) {
+  panelTrigger = trigger;
+  detailPanelSection.textContent = sectionName;
+  detailPanelContent.innerHTML = content;
+  // Repository and case-study links are visible immediately.
+  if (expandProjects) {
     detailPanelContent.querySelectorAll('.project-item').forEach(item => { item.open = true; });
   }
   const heading = detailPanelContent.querySelector('.card-title');
@@ -101,6 +113,12 @@ function closeDetailPanel() {
   if (panelTrigger && panelTrigger.closest('.scene.active')) panelTrigger.focus();
   panelTrigger = null;
 }
+
+const caseStudiesTrigger = document.getElementById('case-studies-trigger');
+const caseStudiesContent = document.getElementById('case-studies-content');
+caseStudiesTrigger.addEventListener('click', () => {
+  showDetailPanel(caseStudiesTrigger, 'THE LIBRARY', caseStudiesContent.innerHTML, true);
+});
 
 detailPanelClose.addEventListener('click', closeDetailPanel);
 detailBackdrop.addEventListener('click', closeDetailPanel);
@@ -186,4 +204,5 @@ if (letterForm) {
     }
   });
 }
+
 

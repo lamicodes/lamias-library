@@ -5,39 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lamia's Library</title>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261107-speed">
+  <link rel="stylesheet" href="style.css?v=20261226-lobby">
 </head>
 <body>
  <!-- LOBBY SCENE -->
 <div class="scene active" id="lobby">
   <picture>
-    <source media="(max-width: 768px)" srcset="images/lobby-mobile.webp">
+    <source media="(max-width: 768px), (max-aspect-ratio: 6/5)" srcset="images/lobby-mobile.webp">
     <img src="images/lobby.webp" alt="Library lobby" class="scene-image" fetchpriority="high" decoding="async">
   </picture>
 
-  <button class="sign sign-left" data-room="atrium">
+  <button type="button" class="sign sign-left" data-room="atrium">
     <span class="sign-title">The Atrium</span>
     <span class="sign-sub">leadership · dance</span>
   </button>
 
-  <button class="sign sign-center" data-room="study">
+  <button type="button" class="sign sign-center" data-room="study">
     <span class="sign-title">The Study</span>
     <span class="sign-sub">work · education · skills</span>
   </button>
 
-  <button class="sign sign-right" data-room="letters">
+  <button type="button" class="sign sign-right" data-room="letters">
     <span class="sign-title">The Letters</span>
     <span class="sign-sub">contact</span>
   </button>
 
-  <div class="welcome-card">
-    <div class="welcome-card-inner">
-      <p class="welcome-eyebrow">— welcome —</p>
-      <h1 class="welcome-title">Lamia's Library</h1>
-      <p class="welcome-body">Explore my projects & experience in the Study.</p>
-      <p class="welcome-foot">est. 2026</p>
+  <div class="entrance-scroll">
+    <div class="scroll-paper">
+      <h1>Lamia's Library</h1>
     </div>
+    <div class="scroll-roller roller-top" aria-hidden="true"></div>
+    <div class="scroll-roller roller-bottom" aria-hidden="true"></div>
   </div>
+
+  <button class="case-studies-book" id="case-studies-trigger" type="button" aria-haspopup="dialog" aria-label="Open the case studies collection">
+    <span class="book-cover">Case Studies</span>
+    <span class="book-pages" aria-hidden="true"></span>
+  </button>
 
   <!-- Shared GitHub and LinkedIn links, placed responsively in the lobby. -->
   <div class="mobile-link-shelf" aria-label="Find Lamia online">
@@ -62,7 +66,7 @@
 </picture>
   <div class="room-title">
     <h2>The Study</h2>
-    <p>work · education · skills · projects</p>
+    <p>work · education · skills · software projects</p>
   </div>
   <button class="back-button">← back to the lobby</button>
 
@@ -179,8 +183,8 @@
     <div class="study-card" data-card="projects">
       <div class="study-card-preview">
         <p class="card-eyebrow">— projects —</p>
-        <h3 class="card-title">Built Things</h3>
-        <p class="card-teaser">Accessibility, software, and interactive design</p>
+        <h3 class="card-title">Software Projects</h3>
+        <p class="card-teaser">Code repositories and prototypes</p>
       </div>
       <div class="study-card-full">
         <p class="card-eyebrow">— projects —</p>
@@ -188,14 +192,8 @@
 
         <div class="project-list">
           <details class="project-item">
-            <summary><span><strong>ASU Campus Food Finder</strong><small>SEP 2026–PRESENT · UX CASE STUDY</small><span>Finding food that fits the gap between classes.</span></span></summary>
-            <p>A CSE 463 team project. I redesigned three screens from usability-test findings, built the results-to-decision flow in Figma, and created an AI-assisted alternative prototype.</p>
-            <a class="project-github-link" href="/food-finder/">Read the case study →</a>
-          </details>
-          <details class="project-item">
             <summary><span><strong>360 Hat</strong><small>MAR–MAY 2024 · WEARABLE</small><span>Directional sensing and feedback.</span></span></summary>
             <p>A wearable spatial-awareness prototype using ultrasonic sensing, vibration, and audio feedback to help blind and low-vision users detect nearby obstacles. I designed and built the haptic feedback.</p>
-            <a class="project-github-link" href="/360-hat/">Read the case study →</a>
             <a class="project-github-link" href="https://github.com/lamicodes/360Hat-Obstacle-Detection-System" target="_blank" rel="noopener noreferrer">View 360 Hat on GitHub ↗</a>
           </details>
           <details class="project-item">
@@ -388,6 +386,23 @@
   </form>
 </div>
 
+  <template id="case-studies-content">
+    <h2 class="card-title">Case Studies</h2>
+    <div class="project-list case-study-list">
+          <details class="project-item">
+            <summary><span><strong>ASU Campus Food Finder</strong><small>SEP 2026–PRESENT · UX CASE STUDY</small><span>Finding food that fits the gap between classes.</span></span></summary>
+            <p>A CSE 463 team project. I redesigned three screens from usability-test findings, built the results-to-decision flow in Figma, and created an AI-assisted alternative prototype.</p>
+            <a class="project-github-link" href="/food-finder/">Read the case study →</a>
+          </details>
+          <details class="project-item">
+            <summary><span><strong>360 Hat</strong><small>MAR–MAY 2024 · WEARABLE</small><span>Directional sensing and feedback.</span></span></summary>
+            <p>A wearable spatial-awareness prototype using ultrasonic sensing, vibration, and audio feedback to help blind and low-vision users detect nearby obstacles. I designed and built the haptic feedback.</p>
+            <a class="project-github-link" href="/360-hat/">Read the case study →</a>
+            <a class="project-github-link" href="https://github.com/lamicodes/360Hat-Obstacle-Detection-System" target="_blank" rel="noopener noreferrer">View 360 Hat on GitHub ↗</a>
+          </details>
+    </div>
+  </template>
+
   <!-- Shared detail panels live outside transformed scenes so scrolling and links work on every screen. -->
   <div class="mobile-panel-backdrop" hidden></div>
   <section class="mobile-panel" role="dialog" aria-modal="true" aria-labelledby="mobile-panel-title" tabindex="-1" hidden>
@@ -398,6 +413,7 @@
     <div class="mobile-panel-content"></div>
   </section>
 
-  <script src="script.js?v=20261107-speed"></script>
+  <script src="script.js?v=20261226-lobby"></script>
 </body>
 </html>
+
